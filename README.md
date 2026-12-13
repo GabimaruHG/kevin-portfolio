@@ -2,7 +2,6 @@
 
 Portfólio bilíngue com seis demonstrações interativas para apresentar fundamentos de programação, suporte de TI, acessibilidade e desenvolvimento web.
 
-Site: https://kevin-eduardo-portfolio.pages.dev
 GitHub: https://github.com/GabimaruHG/kevin-portfolio
 LinkedIn: https://www.linkedin.com/in/kevin-eduardo-silva-694705447/
 
