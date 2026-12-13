@@ -3,6 +3,7 @@
   const root = document.getElementById("site-root");
   const demo = document.body.dataset.demo || "";
   const profileUrl = "https://www.linkedin.com/in/kevin-eduardo-silva-694705447/";
+  const basePath = location.pathname.startsWith("/kevin-portfolio/") ? "/kevin-portfolio" : "";
   let locale = localStorage.getItem("portfolio-locale") === "en" ? "en" : "pt";
   const isEn = () => locale === "en";
   const text = (pt, en) => (isEn() ? en : pt);
@@ -19,10 +20,10 @@
     return `<button class="locale-toggle" type="button" data-action="locale" aria-label="${text("Trocar idioma para inglês", "Switch language to Portuguese")}">${isEn() ? "EN" : "PT"}</button>`;
   }
   function brand() {
-    return `<a class="brand" href="/" aria-label="Kevin Eduardo Silva — ${text("início", "home")}"><span class="brand-mark" aria-hidden="true">K.</span><span>KEVIN EDUARDO SILVA</span></a>`;
+    return `<a class="brand" href="${basePath}/" aria-label="Kevin Eduardo Silva — ${text("início", "home")}"><span class="brand-mark" aria-hidden="true">K.</span><span>KEVIN EDUARDO SILVA</span></a>`;
   }
   function header() {
-    return `<header class="topbar wrap">${brand()}<div class="top-actions">${localeButton()}<a class="back-link" href="/">${text("Início", "Home")}</a></div></header>`;
+    return `<header class="topbar wrap">${brand()}<div class="top-actions">${localeButton()}<a class="back-link" href="${basePath}/">${text("Início", "Home")}</a></div></header>`;
   }
   function footer() {
     return `<footer class="footer"><div class="wrap footer-row"><span>© ${new Date().getFullYear()} Kevin Eduardo Silva · ${text("Demonstrações de portfólio", "Portfolio demonstrations")}</span><span>${text("Feito com assistência de IA; dados e marcas das demos são fictícios.", "Built with AI assistance; demo data and brands are fictional.")}</span></div></footer>`;
@@ -31,7 +32,7 @@
     return `<div class="demo-credit">${text("Demonstração de portfólio criada com assistência de IA. Dados e situações são fictícios; não representa trabalho para cliente, emprego anterior ou serviço comercial.", "Portfolio demo built with AI assistance. Data and scenarios are fictional; this is not client work, past employment, or a commercial service.")}</div>`;
   }
   function card(project) {
-    return `<article class="project-card"><div class="card-top"><span class="card-icon" aria-hidden="true">${project.icon}</span><span class="card-kind">${project.kind}</span></div><h3>${project.name}</h3><p>${project.description}</p><div class="card-bottom"><div class="tag-list">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div><a class="card-link" href="/demos/${project.id}/">${text("Abrir demo", "Open demo")} <span aria-hidden="true">›</span></a></div></article>`;
+    return `<article class="project-card"><div class="card-top"><span class="card-icon" aria-hidden="true">${project.icon}</span><span class="card-kind">${project.kind}</span></div><h3>${project.name}</h3><p>${project.description}</p><div class="card-bottom"><div class="tag-list">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div><a class="card-link" href="${basePath}/demos/${project.id}/">${text("Abrir demo", "Open demo")} <span aria-hidden="true">›</span></a></div></article>`;
   }
   function renderHome() {
     document.title = isEn() ? "Kevin Eduardo Silva — IT Portfolio" : "Kevin Eduardo Silva — Portfólio de TI";
@@ -52,7 +53,7 @@
   function demoHeader(meta) {
     document.documentElement.lang = isEn() ? "en" : "pt-BR";
     document.title = `${meta.title} — ${text("demo de portfólio", "portfolio demo")}`;
-    return `${header()}<main class="wrap demo-page" data-demo="${demo}"><section class="demo-header"><a class="demo-back" href="/">← ${text("Voltar ao portfólio", "Back to portfolio")}</a><div class="demo-kicker" style="margin-top:22px"><span aria-hidden="true">${meta.icon}</span><span>${text("Projeto demonstrativo", "Portfolio demonstration")}</span></div><h1>${meta.title}</h1><p>${isEn() ? meta.en : meta.pt}</p></section>`;
+    return `${header()}<main class="wrap demo-page" data-demo="${demo}"><section class="demo-header"><a class="demo-back" href="${basePath}/">← ${text("Voltar ao portfólio", "Back to portfolio")}</a><div class="demo-kicker" style="margin-top:22px"><span aria-hidden="true">${meta.icon}</span><span>${text("Projeto demonstrativo", "Portfolio demonstration")}</span></div><h1>${meta.title}</h1><p>${isEn() ? meta.en : meta.pt}</p></section>`;
   }
   function renderDemo() {
     const meta = demoMeta[demo];
