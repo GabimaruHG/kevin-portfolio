@@ -4,6 +4,7 @@ Portfólio bilíngue com seis demonstrações interativas para apresentar fundam
 
 GitHub: https://github.com/GabimaruHG/kevin-portfolio
 LinkedIn: https://www.linkedin.com/in/kevin-eduardo-silva-694705447/
+Site publicado: https://gabimaruhg.github.io/kevin-portfolio/
 
 ## Demos
 
@@ -37,4 +38,9 @@ node --check dist/app.js
 
 A bilingual portfolio with six interactive demonstrations covering programming fundamentals, IT support, accessibility, and web development.
 
+Live site: https://gabimaruhg.github.io/kevin-portfolio/
+GitHub: https://github.com/GabimaruHG/kevin-portfolio
+LinkedIn: https://www.linkedin.com/in/kevin-eduardo-silva-694705447/
+
 All projects are portfolio demos built with AI assistance. Data and brands are fictional. They are not client work, past employment, or a commercial product. The site does not send data to servers or use accounts, third-party services, or API keys.
+
